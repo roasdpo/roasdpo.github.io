@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wingo · Sai sempre cosa rispondere</title>
+<meta name="description" content="Ti hanno scritto e non sai cosa dire? Wingo ti propone tre risposte scritte come scrivi tu. Rispondi anche dalla tastiera, senza uscire dalla chat.">
+<meta property="og:title" content="Wingo · Sai sempre cosa rispondere">
+<meta property="og:description" content="Tre risposte scritte come scrivi tu, non come un'AI.">
+<link rel="icon" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#12071d; --night2:#1d0b2e; --plum:#2a0f42;
+    --pink:#ff2d95; --magenta:#e0148c; --violet:#8a3dff; --lilac:#c9a2ff;
+    --paper:#fbf6fb; --ink:#1d0b2e; --soft:#76688a; --line:#e9dcef;
+    --grad:linear-gradient(100deg,#ff6aa8 0%,#ff2d95 40%,#a24bff 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1120px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--soft)}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+  nav.solid{background:rgba(18,7,29,.88);backdrop-filter:blur(10px)}
+  .nav-in{max-width:1220px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:22px;letter-spacing:-.3px}
+  .brand img{width:38px;height:38px;border-radius:10px}
+  .links{display:flex;gap:28px}
+  .links a{color:#e6dcef;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .links a:hover{color:#fff}
+  .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--night2);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+  .pill:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,45,149,.35)}
+  .pill svg{width:16px;height:16px}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;background:var(--night);position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 24px 80px}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+  .g1{width:620px;height:620px;background:#ff2d95;top:-220px;left:-160px;opacity:.38}
+  .g2{width:560px;height:560px;background:#7b2cff;bottom:-240px;right:-120px;opacity:.45}
+  .mark{position:absolute;right:-120px;bottom:-140px;width:620px;opacity:.06;pointer-events:none}
+  .hero-in{position:relative;z-index:2;max-width:980px}
+  .hero .eyebrow{color:#cdb8e3}
+  .hero h1{margin-top:28px;font-weight:900;font-size:clamp(64px,10vw,140px);line-height:.88;letter-spacing:-3px;text-transform:uppercase}
+  .hero h1 .l2{display:block;font-weight:300;letter-spacing:.12em;font-size:.72em;margin-top:10px}
+  .typed{margin-top:38px;font-size:clamp(22px,2.6vw,32px);font-weight:600;min-height:1.4em}
+  .typed .fixed{color:#fff}
+  .typed .rot{color:var(--pink)}
+  .typed .caret{display:inline-block;width:3px;height:1em;background:var(--pink);vertical-align:-4px;margin-left:3px;animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.lead{margin:26px auto 0;max-width:600px;font-size:18px;line-height:1.7;font-weight:300;color:#e3d7ee}
+  .ctas{margin-top:40px;display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .ctas .pill{padding:16px 28px;font-size:13px}
+  .ulink{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid var(--pink);padding-bottom:6px}
+  .checks{margin-top:44px;display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#bfaed3}
+  .checks span::before{content:"✓";color:var(--pink);margin-right:8px}
+  .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:#a594ba;z-index:2}
+  .scroll::after{content:"";display:block;width:1px;height:34px;background:#a594ba;margin:10px auto 0}
+
+  /* ---------- FILL TEXT ---------- */
+  .fill{padding:170px 0 120px;text-align:center}
+  .fill p{max-width:900px;margin:0 auto;font-size:clamp(30px,4.2vw,54px);line-height:1.25;font-weight:400;letter-spacing:-.5px}
+  .fill .w{color:#d9cde2;transition:color .25s}
+  .fill .w.on{color:var(--ink)}
+  .fill .w.b{font-weight:700}
+  .fill .w.b.on{color:var(--magenta)}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}
+  .stat{text-align:center;padding:44px 20px 10px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat .n{font-size:96px;font-weight:900;line-height:1;letter-spacing:-3px}
+  .stat p{margin-top:12px;color:var(--soft);font-size:15px;max-width:220px;margin-left:auto;margin-right:auto}
+  .madefor{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 22px;margin:70px 0 0;font-size:22px;font-weight:500}
+  .madefor .eyebrow{font-size:11px;margin-right:6px}
+  .madefor i{color:var(--pink);font-style:normal}
+
+  /* ---------- MARQUEE ---------- */
+  .mq{border-top:1px solid var(--line);margin-top:110px;padding:56px 0 64px;overflow:hidden}
+  .mq .eyebrow{text-align:center;display:block;margin-bottom:28px}
+  .mq-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+  .mq-track span{font-size:clamp(56px,7vw,96px);font-weight:900;text-transform:uppercase;letter-spacing:-2px;padding:0 26px;white-space:nowrap}
+  .mq-track span.o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .mq-track img{width:54px;height:54px;border-radius:14px;align-self:center}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- FEATURES ---------- */
+  .feat{background:var(--night);color:#fff;padding:140px 0;position:relative;overflow:hidden}
+  .feat .glow{opacity:.3}
+  .feat h2,.tones h2,.price h2{font-size:clamp(38px,5vw,64px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-top:16px}
+  .feat .eyebrow{color:#bfaed3}
+  .feat .sub{margin-top:18px;color:#cdbfdc;font-size:18px;font-weight:300;max-width:560px}
+  .fgrid{margin-top:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px;position:relative;z-index:2}
+  .fcard{grid-column:span 2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:30px;transition:border-color .25s,transform .25s}
+  .fcard:hover{border-color:rgba(255,45,149,.6);transform:translateY(-4px)}
+  .fcard.wide{grid-column:span 3}
+  .fcard .ic{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:20px;margin-bottom:22px}
+  .fcard h3{font-size:21px;font-weight:700}
+  .fcard p{margin-top:10px;color:#cdbfdc;font-size:15px;line-height:1.65;font-weight:300}
+
+  /* ---------- TONES ---------- */
+  .tones{padding:140px 0}
+  .tgrid{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tcard{border:1px solid var(--line);border-radius:24px;padding:26px;background:#fff;transition:transform .25s,box-shadow .25s}
+  .tcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(138,61,255,.12)}
+  .tcard .name{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--magenta)}
+  .tcard .msg{margin-top:20px;background:#f3ecf7;border-radius:18px 18px 18px 5px;padding:13px 16px;font-size:15px;color:#4d3d62}
+  .tcard .rep{margin-top:10px;margin-left:auto;width:fit-content;max-width:90%;background:var(--grad);color:#fff;border-radius:18px 18px 5px 18px;padding:13px 16px;font-size:15px}
+  .tcard p{margin-top:18px;font-size:14px;color:var(--soft)}
+
+  /* ---------- PRICE ---------- */
+  .price{padding:0 0 140px}
+  .pgrid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .plan{border-radius:28px;padding:40px;border:1px solid var(--line);background:#fff}
+  .plan.pro{background:var(--night2);color:#fff;border:none;position:relative;overflow:hidden}
+  .plan.pro::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:#ff2d95;filter:blur(110px);opacity:.35;top:-160px;right:-120px}
+  .plan h3{font-size:28px;font-weight:800;position:relative}
+  .plan .tag{position:relative;font-size:13px;color:var(--soft);margin-top:6px}
+  .plan.pro .tag{color:#cdbfdc}
+  .plan ul{list-style:none;margin-top:28px;position:relative}
+  .plan li{padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+  .plan.pro li{border-color:rgba(255,255,255,.12)}
+  .plan li::before{content:"✓";color:var(--pink);margin-right:12px;font-weight:700}
+  .pnote{margin-top:18px;font-size:13px;color:var(--soft);max-width:760px}
+
+  /* ---------- PRIVACY ---------- */
+  .privacy{background:#f3ecf7;padding:120px 0;text-align:center}
+  .privacy h2{font-size:clamp(32px,4.4vw,56px);font-weight:300;line-height:1.2;max-width:900px;margin:18px auto 0;letter-spacing:-.5px}
+  .privacy h2 b{font-weight:800}
+
+  /* ---------- CTA ---------- */
+  .cta{background:var(--night);color:#fff;text-align:center;padding:150px 24px;position:relative;overflow:hidden}
+  .cta img.big{width:120px;height:120px;border-radius:30px;box-shadow:0 30px 80px rgba(255,45,149,.35);position:relative;z-index:2}
+  .cta h2{position:relative;z-index:2;margin-top:36px;font-size:clamp(46px,7vw,96px);font-weight:900;line-height:.95;letter-spacing:-2px;text-transform:uppercase}
+  .cta .ctas{position:relative;z-index:2}
+  .cta .soon{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a594ba}
+  footer{background:var(--night);color:#8f7fa5;border-top:1px solid rgba(255,255,255,.08);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:26px;padding-bottom:26px}
+  footer a:hover{color:#fff}
+  footer .fl{display:flex;gap:22px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .links{display:none}
+    .stats{grid-template-columns:1fr}
+    .stat + .stat{border-left:none;border-top:1px solid var(--line)}
+    .fgrid{grid-template-columns:1fr}
+    .fcard,.fcard.wide{grid-column:auto}
+    .tgrid{grid-template-columns:1fr 1fr}
+    .pgrid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .tgrid{grid-template-columns:1fr}
+    .nav-in{padding:14px 18px}
+    .brand span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="icon-180.png" alt="Wingo"><span>Wingo</span></a>
+    <div class="links">
+      <a href="#come">Come funziona</a>
+      <a href="#funzioni">Funzioni</a>
+      <a href="#toni">Toni</a>
+      <a href="#prezzi">Prezzi</a>
+      <a href="#privacy">Privacy</a>
+    </div>
+    <a class="pill" href="https://apps.apple.com/it/app/wingo-cosa-rispondere-in-chat/id6840333196">Scarica gratis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <img class="mark" src="icon-512.png" alt="" aria-hidden="true">
+  <div class="hero-in">
+    <div class="eyebrow">Risposte AI, flirt e uscite</div>
+    <h1>Sai sempre<span class="l2 grad">cosa rispondere</span></h1>
+    <div class="typed"><span class="fixed">Rispondi </span><span class="rot" id="rot"></span><span class="caret"></span></div>
+    <p class="lead">Ti hanno scritto e non sai cosa dire? Wingo ti propone tre risposte scritte come scrivi tu. Rispondi anche dalla tastiera, senza uscire dalla chat.</p>
+    <div class="ctas">
+      <a class="pill" href="https://apps.apple.com/it/app/wingo-cosa-rispondere-in-chat/id6840333196">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.53zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.58-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
+        Scarica su App Store
+      </a>
+      <a class="ulink" href="#come">Guarda come funziona</a>
+    </div>
+    <div class="checks"><span>Gratis da scaricare</span><span>Scrive come te</span><span>Le chat restano sul telefono</span></div>
+  </div>
+  <div class="scroll">SCORRI</div>
+</header>
+
+<!-- FILL TEXT + STATS -->
+<section id="come">
+  <div class="container">
+    <div class="fill">
+      <p id="fillp"><span class="b">Tre risposte scritte come scrivi tu</span>, non come un'AI. Incolli la chat o carichi uno screenshot, scegli il tono e <span class="b">mandi quella giusta.</span></p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><div class="n grad" data-count="3">0</div><p>risposte ogni volta, nel tuo stile</p></div>
+      <div class="stat"><div class="n" data-count="4">0</div><p>toni tra cui scegliere</p></div>
+      <div class="stat"><div class="n" data-count="0">0</div><p>chat salvate sul server</p></div>
+    </div>
+    <div class="madefor rv"><span class="eyebrow">Funziona su</span>Instagram <i>/</i> WhatsApp <i>/</i> iMessage <i>/</i> Storie</div>
+  </div>
+  <div class="mq">
+    <span class="eyebrow">Tutto quello che c'è</span>
+    <div class="mq-track" id="mq"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat" id="funzioni">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="container">
+    <div class="rv">
+      <div class="eyebrow">Funzioni</div>
+      <h2>Più di una risposta.</h2>
+      <p class="sub">Wingo capisce a che punto siete, cosa vuole l'altra persona e come scrivi tu: lunghezza, emoji, minuscole.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fcard wide rv"><div class="ic">⌨️</div><h3>Tastiera Wingo</h3><p>Rispondi senza uscire dalla chat. Copia il messaggio, tocca Rispondi e scegli.</p></div>
+      <div class="fcard wide rv"><div class="ic">📊</div><h3>Referto della chat</h3><p>Ci tiene o no, chi cerca chi, come sta andando e la mossa giusta da fare oggi.</p></div>
+      <div class="fcard rv"><div class="ic">📍</div><h3>Idee per le uscite</h3><p>Posti e piani già pronti, con il perché funzionano.</p></div>
+      <div class="fcard rv"><div class="ic">👥</div><h3>Persone</h3><p>Per ognuno Wingo ricorda a che punto siete.</p></div>
+      <div class="fcard rv"><div class="ic">✨</div><h3>Sistema</h3><p>Rendi più naturale un messaggio che hai già scritto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TONES -->
+<section class="tones" id="toni">
+  <div class="container">
+    <div class="rv">
+      <div class="eyebrow">Toni</div>
+      <h2>Decidi tu<br><span class="grad">che aria dare.</span></h2>
+    </div>
+    <div class="tgrid">
+      <div class="tcard rv"><div class="name">Tranquillo</div><div class="msg">stasera ci sei?</div><div class="rep">sì dai, a che ora?</div><p>Rilassato, senza pressione.</p></div>
+      <div class="tcard rv"><div class="name">Normale</div><div class="msg">com'è andata oggi</div><div class="rep">lunga ma bene, a te?</div><p>Come risponderesti di solito.</p></div>
+      <div class="tcard rv"><div class="name">Sfacciato</div><div class="msg">mi devi un caffè</div><div class="rep">solo se lo offri tu il secondo</div><p>Più deciso, più ironico.</p></div>
+      <div class="tcard rv"><div class="name">Flirt</div><div class="msg">vieni sabato?</div><div class="rep">vengo, ma solo perché ci sei tu</div><p>Quando vuoi far capire qualcosa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price" id="prezzi">
+  <div class="container">
+    <div class="rv">
+      <div class="eyebrow">Prezzi</div>
+      <h2>Gratis o Wingo Pro.</h2>
+    </div>
+    <div class="pgrid">
+      <div class="plan rv">
+        <h3>Gratis</h3>
+        <div class="tag">Per provare Wingo</div>
+        <ul>
+          <li>3 risposte al giorno</li>
+          <li>1 chat letta al giorno</li>
+          <li>Tastiera Wingo</li>
+        </ul>
+      </div>
+      <div class="plan pro rv">
+        <h3><span class="grad">Wingo Pro</span></h3>
+        <div class="tag">Abbonamento settimanale o mensile</div>
+        <ul>
+          <li>Fino a 200 risposte al giorno</li>
+          <li>20 chat lette e 150 screenshot al giorno</li>
+          <li>Il Referto completo di ogni chat</li>
+          <li>Più idee per le uscite</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pnote">Il prezzo di Wingo Pro è quello indicato nell'app prima dell'acquisto. Si rinnova in automatico e puoi disdirlo quando vuoi dalle impostazioni del tuo account Apple.</p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy" id="privacy">
+  <div class="container rv">
+    <div class="eyebrow">Privacy</div>
+    <h2>Le tue persone, le chat e il tuo stile <b>restano sul telefono.</b> Al server va solo quello che serve, e <b>non viene salvato.</b></h2>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="scarica">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="rv">
+    <img class="big" src="icon-512.png" alt="Icona Wingo">
+    <h2>Smetti di<br><span class="grad">fissare la chat.</span></h2>
+    <div class="ctas">
+      <a class="pill" href="https://apps.apple.com/it/app/wingo-cosa-rispondere-in-chat/id6840333196">Scarica su App Store</a>
+      <span class="soon">Android · in arrivo</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Wingo · 18+</span>
+    <div class="fl">
+      <a href="https://wingo-cloud.robipotere.workers.dev/termini?lang=it">Termini</a>
+      <a href="https://wingo-cloud.robipotere.workers.dev/privacy?lang=it">Privacy</a>
+      <span>wingoai.me</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Rotating typed text in hero
+  const words = ["alle storie.","su Instagram.","su WhatsApp.","dalla tastiera.","come te."];
+  const rot = document.getElementById('rot');
+  let wi=0, ci=0, del=false;
+  function type(){
+    const w = words[wi];
+    rot.textContent = w.slice(0, ci);
+    if(!del && ci < w.length){ ci++; setTimeout(type, 70); }
+    else if(!del){ del = true; setTimeout(type, 1500); }
+    else if(ci > 0){ ci--; setTimeout(type, 35); }
+    else { del = false; wi = (wi+1) % words.length; setTimeout(type, 250); }
+  }
+  type();
+
+  // Nav background
+  const nav = document.getElementById('nav');
+  // Word-by-word fill on scroll
+  const fillp = document.getElementById('fillp');
+  const parts = [];
+  fillp.childNodes.forEach(n=>{
+    const bold = n.nodeType===1;
+    (n.textContent).split(/(\s+)/).forEach(t=>{
+      if(!t) return;
+      if(/^\s+$/.test(t)){ parts.push(document.createTextNode(t)); return; }
+      const s=document.createElement('span'); s.className='w'+(bold?' b':''); s.textContent=t; parts.push(s);
+    });
+  });
+  fillp.innerHTML=''; parts.forEach(p=>fillp.appendChild(p));
+  const ws = fillp.querySelectorAll('.w');
+
+  function onScroll(){
+    nav.classList.toggle('solid', window.scrollY > 40);
+    const r = fillp.getBoundingClientRect();
+    const start = window.innerHeight*0.85, end = window.innerHeight*0.35;
+    const p = Math.min(Math.max((start - r.top)/(start - end + r.height*0.6),0),1);
+    const k = Math.round(p*ws.length);
+    ws.forEach((w,i)=>w.classList.toggle('on', i<k));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Marquee
+  const icon = "icon-180.png";
+  const items = ["Tastiera","Referto","Uscite","Persone","Sistema"];
+  const mq = document.getElementById('mq');
+  let html='';
+  for(let r=0;r<2;r++) items.forEach((t,i)=>{ html += `<span class="${i%2?'o':''}">${t}</span><img src="${icon}" alt="">`; });
+  mq.innerHTML = html;
+
+  // Counters + reveal
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(el=>{
+      const to=+el.dataset.count; let v=0;
+      if(to===0){ el.textContent='0'; return; }
+      const t=setInterval(()=>{ v++; el.textContent=v; if(v>=to) clearInterval(t); },180);
+    });
+    io.unobserve(e.target);
+  }),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
